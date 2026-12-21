@@ -56,7 +56,7 @@ búsqueda de secretos (Gitleaks).
 - [x] **0. Servidor preparado:** usuario sin root, SSH solo con clave, cortafuegos.
 - [x] **1. K3s instalado** sin romper el entorno de pruebas actual (Docker Compose + Caddy en
       80/443) y gestionado con `kubectl` desde mi máquina.
-- [ ] **2. Primer servicio propio** (nginx) con Deployment, Service e Ingress escritos a mano.
+- [x] **2. Primer servicio propio** (nginx) con Deployment, Service e Ingress escritos a mano.
 - [ ] **3. Imagen Docker de la aplicación** funcionando en local.
 - [ ] **4. CI de la aplicación:** calidad y escaneos en cada pull request.
 - [ ] **5. Imagen publicada en GHCR** en cada fusión, escaneada con Trivy.

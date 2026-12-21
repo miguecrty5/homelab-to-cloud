@@ -13,7 +13,7 @@ queda documentado con su causa y su solución.
 |---|---|
 | 0 · Servidor preparado (SSH solo con clave, cortafuegos) | ✅ |
 | 1 · K3s de un nodo, gestionado con `kubectl` desde fuera | ✅ |
-| 2 · Primer servicio propio con YAML escrito a mano | ✅ (falta el Ingress, con Traefik) |
+| 2 · Primer servicio propio con YAML escrito a mano, Traefik e Ingress | ✅ |
 | 3–11 · Imagen de la app, CI/CD, Supabase, GitOps, copias, monitorización, nube | Pendiente |
 
 Plan completo y arquitectura prevista: [OBJETIVOS.md](OBJETIVOS.md).
@@ -30,9 +30,10 @@ Plan completo y arquitectura prevista: [OBJETIVOS.md](OBJETIVOS.md).
  │  Docker Compose (entorno de pruebas actual, a migrar)          │
  │    Caddy :80/:443 · Supabase · aplicación                      │
  │                                                                │
- │  K3s (un nodo, SQLite, sin Traefik)                            │
+ │  K3s (un nodo, SQLite)                                         │
  │    coredns · local-path-provisioner · metrics-server           │
- │    prueba: nginx (2 réplicas, NodePort 30080)                  │
+ │    traefik (Helm) :8080/:8443 vía ServiceLB                    │
+ │      └─ Ingress nginx.<ip>.sslip.io → prueba: nginx (×2)       │
  └───────────────────────────────────────────────────────────────┘
 ```
 
@@ -42,6 +43,7 @@ Plan completo y arquitectura prevista: [OBJETIVOS.md](OBJETIVOS.md).
 2. [Cortafuegos con ufw](docs/02-cortafuegos.md): lo que ufw no controla (Docker y Tailscale escriben sus propias reglas).
 3. [K3s de un nodo](docs/03-k3s.md): convivir con Docker en el 80/443, configuración declarativa y `kubectl` remoto.
 4. [Primer servicio](docs/04-primer-servicio.md): Deployment, Service y Kustomize; autorreparación y depuración.
+5. [Traefik e Ingress](docs/05-traefik-ingress.md): Helm, puertos que no chocan con Docker y enrutado por nombre.
 
 ## Estructura
 

@@ -1,0 +1,24 @@
+# Valores propios del chart traefik/traefik. Solo lo que cambia respecto a los valores por defecto
+# (verlos con: helm show values traefik/traefik --version 43.3.1).
+#
+# Instalar / actualizar:
+#   helm upgrade --install traefik traefik/traefik --version 43.3.1 \
+#     --namespace traefik --create-namespace -f apps/traefik/values.yaml
+
+ports:
+  web:
+    # port: 8000 (por defecto) es donde escucha Traefik dentro del contenedor; no se toca.
+    # exposedPort es el puerto del Service LoadBalancer, que ServiceLB pone en el servidor.
+    # 8080 y no 80: el 80/443 los usa el Caddy del entorno de pruebas en Docker.
+    exposedPort: 8080
+  websecure:
+    exposedPort: 8443
+
+# Lo que reserva y lo máximo que puede usar, como el resto de pods.
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 300m
+    memory: 192Mi

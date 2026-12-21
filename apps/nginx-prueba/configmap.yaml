@@ -1,0 +1,16 @@
+# La página que servirá nginx. Se monta como fichero dentro del contenedor (ver deployment.yaml).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-prueba-html
+  namespace: prueba
+data:
+  index.html: |
+    <!doctype html>
+    <html lang="es">
+      <head><meta charset="utf-8"><title>homelab-to-cloud</title></head>
+      <body>
+        <h1>Hola desde K3s</h1>
+        <p>Servido por nginx en el pod que atiende esta petición.</p>
+      </body>
+    </html>

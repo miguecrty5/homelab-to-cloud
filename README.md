@@ -13,7 +13,7 @@ queda documentado con su causa y su solución.
 |---|---|
 | 0 · Servidor preparado (SSH solo con clave, cortafuegos) | ✅ |
 | 1 · K3s de un nodo, gestionado con `kubectl` desde fuera | ✅ |
-| 2 · Primer servicio propio con YAML escrito a mano | ⏳ |
+| 2 · Primer servicio propio con YAML escrito a mano | ✅ (falta el Ingress, con Traefik) |
 | 3–11 · Imagen de la app, CI/CD, Supabase, GitOps, copias, monitorización, nube | Pendiente |
 
 Plan completo y arquitectura prevista: [OBJETIVOS.md](OBJETIVOS.md).
@@ -32,6 +32,7 @@ Plan completo y arquitectura prevista: [OBJETIVOS.md](OBJETIVOS.md).
  │                                                                │
  │  K3s (un nodo, SQLite, sin Traefik)                            │
  │    coredns · local-path-provisioner · metrics-server           │
+ │    prueba: nginx (2 réplicas, NodePort 30080)                  │
  └───────────────────────────────────────────────────────────────┘
 ```
 
@@ -40,12 +41,14 @@ Plan completo y arquitectura prevista: [OBJETIVOS.md](OBJETIVOS.md).
 1. [SSH solo con clave](docs/01-ssh-solo-clave.md): *drop-ins* de sshd y por qué gana el primer valor.
 2. [Cortafuegos con ufw](docs/02-cortafuegos.md): lo que ufw no controla (Docker y Tailscale escriben sus propias reglas).
 3. [K3s de un nodo](docs/03-k3s.md): convivir con Docker en el 80/443, configuración declarativa y `kubectl` remoto.
+4. [Primer servicio](docs/04-primer-servicio.md): Deployment, Service y Kustomize; autorreparación y depuración.
 
 ## Estructura
 
 ```
 docs/        notas de cada paso: qué, por qué, problemas y cómo se comprobó
 bootstrap/   configuración base del servidor y del clúster (k3s/config.yaml)
+apps/        aplicaciones del clúster, una carpeta con su kustomization.yaml cada una
 ```
 
 Sin secretos, IPs ni datos reales: los valores propios aparecen como `<marcadores>`.

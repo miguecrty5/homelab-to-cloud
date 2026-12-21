@@ -1,0 +1,60 @@
+# «Quiero 2 pods de nginx funcionando siempre». Si uno muere, el Deployment crea otro.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-prueba
+  namespace: prueba
+  labels:
+    app: nginx-prueba
+spec:
+  replicas: 2
+  # Qué pods son de este Deployment: los que tengan esta etiqueta.
+  # Tiene que coincidir con template.metadata.labels, o no se aplica.
+  selector:
+    matchLabels:
+      app: nginx-prueba
+  template:
+    metadata:
+      labels:
+        app: nginx-prueba        # la etiqueta que buscan el selector de arriba y el Service
+    spec:
+      containers:
+        - name: nginx
+          # Versión fija, nunca «latest»: así se sabe exactamente qué se ejecuta.
+          # Comprueba en Docker Hub que la etiqueta existe; si no, el pod quedará en ImagePullBackOff.
+          image: nginx:1.29-alpine
+          ports:
+            - name: http
+              containerPort: 80  # el puerto en el que escucha nginx dentro del contenedor
+          # Lo que el pod reserva (requests) y lo máximo que puede usar (limits).
+          # Sin limits, un pod puede comerse el servidor entero.
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              cpu: 100m
+              memory: 64Mi
+          # Solo recibe tráfico cuando responde de verdad.
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 2
+            periodSeconds: 5
+          # Si deja de responder, Kubernetes reinicia el contenedor.
+          livenessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          # Nuestra página sustituye a la de por defecto de nginx.
+          volumeMounts:
+            - name: html
+              mountPath: /usr/share/nginx/html
+              readOnly: true
+      volumes:
+        - name: html
+          configMap:
+            name: nginx-prueba-html

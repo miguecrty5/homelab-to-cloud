@@ -1,0 +1,6 @@
+# Una «carpeta» del clúster para las pruebas: no se mezclan con kube-system
+# y se borra todo de golpe con: kubectl delete namespace prueba
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: prueba

@@ -1,0 +1,17 @@
+# Dirección estable para llegar a los pods (los pods cambian de IP; el Service no).
+# Tipo NodePort: además, se expone en un puerto del propio servidor (30000-32767).
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-prueba
+  namespace: prueba
+spec:
+  type: NodePort
+  # A qué pods envía el tráfico: a los que tengan esta etiqueta.
+  selector:
+    app: nginx-prueba
+  ports:
+    - name: http
+      port: 80            # el puerto del Service dentro del clúster
+      targetPort: http    # el puerto de los pods (el «http» = 80 del deployment)
+      nodePort: 30080     # el puerto en el servidor: http://<servidor>:30080

@@ -1,0 +1,7 @@
+# /etc/rancher/k3s/config.yaml del servidor (root:root). Se escribe ANTES de instalar K3s.
+# Explicación de cada opción: docs/03-k3s.md
+write-kubeconfig-mode: "0644"   # kubeconfig legible sin sudo (quien lo lee es admin del clúster)
+tls-san:
+  - "<ip-tailscale>"            # IP de Tailscale del servidor, para usar kubectl por Tailscale
+disable:
+  - traefik                     # sin el Traefik incluido: el 80/443 los usa el Caddy del entorno de pruebas

@@ -1,0 +1,42 @@
+# Solo lo que cambia respecto a los valores por defecto del chart. Se instala con:
+#   helm upgrade --install argocd argo/argo-cd --version 10.20.12 \
+#     --namespace argocd --create-namespace -f apps/argocd/values.yaml
+global:
+  domain: argocd.192-168-1-38.sslip.io   # nombre que usa el Ingress
+
+configs:
+  params:
+    # Sirve HTTP: aún no hay certificado. Es una sola clave, con el punto incluido.
+    server.insecure: true
+
+server:
+  ingress:
+    enabled: true   # sin ingressClassName: la clase por defecto, Traefik
+  resources:
+    requests: { cpu: 50m, memory: 64Mi }
+    limits: { cpu: 500m, memory: 256Mi }
+
+# El que compara Git con el clúster: el que más memoria usa.
+controller:
+  resources:
+    requests: { cpu: 100m, memory: 256Mi }
+    limits: { cpu: "1", memory: 1Gi }
+
+# El que clona los repositorios y genera los manifiestos.
+repoServer:
+  resources:
+    requests: { cpu: 50m, memory: 128Mi }
+    limits: { cpu: "1", memory: 512Mi }
+
+redis:
+  resources:
+    requests: { cpu: 20m, memory: 32Mi }
+    limits: { cpu: 200m, memory: 128Mi }
+
+# Lo que no uso.
+dex:
+  enabled: false        # login con Google, GitHub…
+notifications:
+  enabled: false
+applicationSet:
+  replicas: 0           # genera aplicaciones en serie

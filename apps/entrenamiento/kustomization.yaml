@@ -1,0 +1,9 @@
+# Lista de recursos de esta aplicación. Se aplica con:  kubectl apply -k apps/entrenamiento/
+# Kustomize ordena por tipo (Namespace primero), así que el orden de esta lista no importa.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - namespace.yaml
+  - deployment.yaml
+  - service.yaml
+  - ingress.yaml

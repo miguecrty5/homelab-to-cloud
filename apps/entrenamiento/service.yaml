@@ -1,0 +1,16 @@
+# Dirección estable para llegar a los pods (los pods cambian de IP; el Service no).
+# Tipo ClusterIP: solo accesible dentro del clúster. Desde fuera se entra por el Ingress (Traefik).
+apiVersion: v1
+kind: Service
+metadata:
+  name: entrenamiento
+  namespace: entrenamiento
+spec:
+  type: ClusterIP
+  # A qué pods envía el tráfico: a los que tengan esta etiqueta.
+  selector:
+    app: entrenamiento
+  ports:
+    - name: http
+      port: 80            # el puerto del Service dentro del clúster
+      targetPort: http    # el puerto de los pods (el «http» = 3000 del deployment)

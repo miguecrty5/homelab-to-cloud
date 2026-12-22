@@ -1,0 +1,6 @@
+# Una «carpeta» del clúster para la aplicación: no se mezcla con kube-system
+# y se borra todo de golpe con: kubectl delete namespace entrenamiento
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: entrenamiento

@@ -1,0 +1,54 @@
+# «Quiero 1 pod de la aplicación funcionando siempre». Si muere, el Deployment crea otro.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: entrenamiento
+  namespace: entrenamiento
+  labels:
+    app: entrenamiento
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: entrenamiento
+  template:
+    metadata:
+      labels:
+        app: entrenamiento        # la etiqueta que buscan el selector de arriba y el Service
+    spec:
+      containers:
+        - name: entrenamiento
+          image: ghcr.io/miguecrty5/app-entrenamiento:00374a12d77890dc9d90c19b971005f113802ed5
+          ports:
+            - name: http
+              containerPort: 3000  # el puerto en el que escucha la app (variable PORT) dentro del contenedor
+          # Lo que el pod reserva (requests) y lo máximo que puede usar (limits).
+          # Sin limits, un pod puede comerse el servidor entero.
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 1
+              memory: 512Mi
+          # Solo recibe tráfico cuando responde de verdad.
+          readinessProbe:
+            httpGet:
+              path: /acceso
+              port: http
+            initialDelaySeconds: 2
+            periodSeconds: 5
+          # Si deja de responder, Kubernetes reinicia el contenedor.
+          livenessProbe:
+            tcpSocket:
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          envFrom:
+            - secretRef:
+                name: app-secretos
+      imagePullSecrets:
+        - name: ghcr
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000

@@ -1,0 +1,21 @@
+# Entrada desde fuera del clúster por Traefik: el tráfico que llegue con este nombre
+# va al Service entrenamiento. Se abre en http://entrenamiento.192-168-1-38.sslip.io:8080
+# (sslip.io resuelve cualquier nombre con una IP dentro a esa IP; 8080 es el puerto web de Traefik).
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: entrenamiento
+  namespace: entrenamiento
+spec:
+  # Sin ingressClassName: se usa la clase por defecto, la de Traefik (ingressClass.isDefaultClass).
+  rules:
+    - host: entrenamiento.192-168-1-38.sslip.io
+      http:
+        paths:
+          - path: /
+            pathType: Prefix        # «/» y todo lo que cuelgue de ella
+            backend:
+              service:
+                name: entrenamiento  # el Service de service.yaml
+                port:
+                  name: http        # su puerto 80, por nombre

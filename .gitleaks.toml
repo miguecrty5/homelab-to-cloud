@@ -1,0 +1,9 @@
+# Las reglas por defecto no ven una sb_secret_ suelta en código o en notas.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "supabase-secret-key"
+description = "Clave secreta de Supabase (se salta RLS)"
+regex = '''sb_secret_[A-Za-z0-9_-]{20,}'''
+keywords = ["sb_secret_"]

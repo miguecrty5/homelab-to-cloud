@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Gitleaks sobre lo que se va a guardar: una clave se para aquí, antes de llegar
+# al historial. Misma imagen que en .github/workflows/ci.yml.
+gitleaks=ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+raiz=$(git rev-parse --show-toplevel)
+# En un worktree los datos de Git están fuera de la carpeta: se montan los dos.
+comun=$(git rev-parse --path-format=absolute --git-common-dir)
+# Con «git commit -a» lo preparado está en otro índice: GIT_INDEX_FILE.
+if ! docker run --rm --network none -u "$(id -u):$(id -g)" -e GIT_INDEX_FILE \
+    -v "$raiz:$raiz:ro" -v "$comun:$comun:ro" -w "$raiz" \
+    "$gitleaks" git "$raiz" --pre-commit --staged --redact --no-banner -v; then
+  echo "✋ Commit cancelado: Gitleaks ha encontrado una posible clave (arriba, tapada)" >&2
+  echo "   o no ha podido ejecutarse (¿está Docker en marcha?)." >&2
+  exit 1
+fi

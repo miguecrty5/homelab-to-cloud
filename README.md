@@ -60,6 +60,9 @@ Plan completo y arquitectura prevista: [OBJETIVOS.md](OBJETIVOS.md).
 docs/        notas de cada paso: qué, por qué, problemas y cómo se comprobó
 bootstrap/   configuración base del servidor y del clúster (k3s/config.yaml)
 apps/        aplicaciones del clúster, una carpeta con su kustomization.yaml cada una
+.githooks/   pre-commit con Gitleaks: cancela el commit si lleva una clave (necesita Docker)
 ```
+
+Tras clonar, activar el hook: `git config core.hooksPath .githooks`
 
 Sin secretos, IPs ni datos reales: los valores propios aparecen como `<marcadores>`.

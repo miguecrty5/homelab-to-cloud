@@ -9,7 +9,7 @@ Que cada `git push` de la aplicación compruebe el código, construya la imagen,
 si es la rama de desarrollo, la publique lista para desplegar.
 
 ```
-push → lint y tipos → build → Trivy → GHCR (solo desde dev)
+push → lint, tipos y Gitleaks → (solo en dev) build → Trivy → GHCR
 ```
 
 El código de la aplicación está en un repositorio privado; aquí queda lo aprendido.
@@ -46,11 +46,12 @@ Dockerfile *multi-stage*:
 
 El código no se clona solo: hace falta `actions/checkout` en cada job.
 
-Dos jobs:
+Los jobs (el que despliega está en [08](08-argocd.md)):
 
 1. **`calidad`**: `npm ci`, lint, `next typegen` y `tsc`. El `typegen` es necesario porque en un
    clon limpio aún no existen los tipos de rutas.
-2. **`imagen`** (`needs: calidad`): build, Trivy y publicación.
+2. **`secretos`**: Gitleaks sobre todo el historial (`fetch-depth: 0`), en paralelo con `calidad`.
+3. **`imagen`** (espera a los dos, solo en `dev`): build, Trivy y publicación.
 
 ### Trivy en dos pasadas
 
@@ -65,6 +66,14 @@ publicar otros arreglos.
 El primer escaneo encontró 45: 10 de Debian sin parche y 35 con parche. **Las 35 estaban dentro
 de `npm`**, que viene en la imagen de Node y no hace falta para ejecutar `node server.js`.
 Quitando `npm` y `yarn` de la etapa final quedaron 0 con parche.
+
+### Gitleaks
+
+- **Las reglas por defecto no veían una `sb_secret_…` escrita en código o en una nota**, solo en
+  ficheros tipo `.env`. Probado con claves inventadas; resuelto con una regla propia en
+  `.gitleaks.toml`.
+- **El CI detecta tarde:** cuando avisa, la clave ya está en GitHub y hay que cambiarla. Lo que la
+  para antes es el hook `pre-commit` de `.githooks/`, con el mismo Gitleaks.
 
 ### Publicación
 
@@ -95,5 +104,5 @@ Quitando `npm` y `yarn` de la etapa final quedaron 0 con parche.
 ## Pendiente
 
 - Pruebas automáticas en el CI (necesitan un Supabase levantado en el propio job).
-- Gitleaks y escaneo de todas las dependencias, no solo las que acaban en la imagen.
+- Escaneo de todas las dependencias, no solo las que acaban en la imagen.
 - Fijar por commit el resto de acciones.

@@ -46,7 +46,7 @@ El código de la aplicación vive en un repositorio privado. Su pipeline (GitHub
 4. **Escaneo de la imagen** con Trivy.
 5. **Publicación** en GHCR, etiquetada con el commit.
 6. **Despliegue:** rama de desarrollo → homelab; rama principal → producción.
-   Primero con un runner autoalojado; después, modelo *pull* con Argo CD.
+   Modelo *pull* con Argo CD: el CI cambia el tag en este repositorio y el clúster lo sigue.
 
 Este repositorio tiene su propio CI: validación de manifiestos (kubeconform, yamllint) y
 búsqueda de secretos (Gitleaks).
@@ -62,7 +62,7 @@ búsqueda de secretos (Gitleaks).
 - [x] **5. Imagen publicada en GHCR** en cada fusión, escaneada con Trivy.
 - [ ] **6. Supabase en el clúster** con las migraciones aplicadas.
 - [ ] **7. Aplicación en el clúster** con subdominios, acceso y correos funcionando.
-- [ ] **8. GitOps con Argo CD:** fusionar despliega sin tocar el servidor.
+- [x] **8. GitOps con Argo CD:** fusionar despliega sin tocar el servidor.
 - [ ] **9. Copias de seguridad** con una restauración probada.
 - [ ] **10. Monitorización** básica.
 - [ ] **11. Migración a OVHcloud:** dominio propio, certificado comodín y producción.

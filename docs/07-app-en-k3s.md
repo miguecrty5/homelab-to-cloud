@@ -95,7 +95,7 @@ navegador :8080 → Traefik → Service :80 → pod :3000 → Supabase (Docker C
 ## Pendiente
 
 - Supabase dentro del clúster; después, subdominios y correos.
-- Cada versión obliga a cambiar el hash y aplicar a mano: lo quitará Argo CD.
+- Cada versión obliga a cambiar el hash y aplicar a mano: resuelto en [08](08-argocd.md).
 - Sin HTTPS no hay micrófono en el navegador (audios del chat): llegará con el dominio.
 
 ## Lo aprendido

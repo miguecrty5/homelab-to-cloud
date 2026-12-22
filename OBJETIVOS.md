@@ -57,9 +57,9 @@ búsqueda de secretos (Gitleaks).
 - [x] **1. K3s instalado** sin romper el entorno de pruebas actual (Docker Compose + Caddy en
       80/443) y gestionado con `kubectl` desde mi máquina.
 - [x] **2. Primer servicio propio** (nginx) con Deployment, Service e Ingress escritos a mano.
-- [ ] **3. Imagen Docker de la aplicación** funcionando en local.
-- [ ] **4. CI de la aplicación:** calidad y escaneos en cada pull request.
-- [ ] **5. Imagen publicada en GHCR** en cada fusión, escaneada con Trivy.
+- [x] **3. Imagen Docker de la aplicación** funcionando en local.
+- [ ] **4. CI de la aplicación:** calidad y escaneos en cada push.
+- [x] **5. Imagen publicada en GHCR** en cada fusión, escaneada con Trivy.
 - [ ] **6. Supabase en el clúster** con las migraciones aplicadas.
 - [ ] **7. Aplicación en el clúster** con subdominios, acceso y correos funcionando.
 - [ ] **8. GitOps con Argo CD:** fusionar despliega sin tocar el servidor.

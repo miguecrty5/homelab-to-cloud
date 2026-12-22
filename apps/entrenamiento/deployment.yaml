@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
         - name: entrenamiento
-          image: ghcr.io/miguecrty5/app-entrenamiento:6313e3f6be3cdeda931607723841d5c043ade3cb
+          image: ghcr.io/miguecrty5/app-entrenamiento:81521f4561ec584a09766e7651f861d20d289827
           ports:
             - name: http
               containerPort: 3000  # el puerto en el que escucha la app (variable PORT) dentro del contenedor

@@ -1,6 +1,6 @@
 # «Lo que hay en apps/entrenamiento de este repositorio tiene que estar en el clúster».
 # Se aplica con:  kubectl apply -f apps/argocd/entrenamiento.yaml
-# Sin syncPolicy: Argo CD avisa de las diferencias, pero no las corrige solo.
+# syncPolicy automática: aplica lo que cambie en git y deshace lo que se cambie a mano.
 #
 # Cuidado: borrarla desde la web borra también el namespace y sus Secrets, que no están en git.
 apiVersion: argoproj.io/v1alpha1
@@ -17,3 +17,7 @@ spec:
   destination:               # dónde lo aplica
     server: https://kubernetes.default.svc   # este mismo clúster
     namespace: entrenamiento
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

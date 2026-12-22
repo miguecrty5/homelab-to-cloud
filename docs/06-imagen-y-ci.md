@@ -68,8 +68,9 @@ Quitando `npm` y `yarn` de la etapa final quedaron 0 con parche.
 
 ### Publicación
 
-- Solo desde `dev`: `if: github.ref == 'refs/heads/dev'`. Las ramas `feat/` construyen y
-  escanean, sin publicar.
+- Solo desde `dev`: `if: github.ref == 'refs/heads/dev'`. En las ramas
+  `feat/` solo corren lint, tipos y Gitleaks: construir la imagen es lo que más minutos gasta
+  (2.000 al mes gratis en repositorios privados).
 - Etiqueta = **hash del commit**. Dice exactamente qué código lleva y volver atrás es desplegar
   el hash anterior. Sin `latest`.
 - Se publica **la misma imagen que ha pasado el escaneo**, sin reconstruirla.

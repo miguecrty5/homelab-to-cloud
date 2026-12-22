@@ -35,6 +35,9 @@ solución hecha. Cada problema importante y cómo se resolvió queda documentado
 - **Copias de seguridad:** `pg_dump` y ficheros de Storage fuera del servidor, con restauración
   probada.
 - **Monitorización:** ligera (Grafana Cloud gratuito o VictoriaMetrics + Grafana).
+- **Configuración del servidor:** Ansible, a partir de lo hecho a mano en el homelab
+  ([01](docs/01-ssh-solo-clave.md), [02](docs/02-cortafuegos.md) y [03](docs/03-k3s.md)).
+- **Por decidir:** Terraform para el DNS y el VPS, con el proveedor oficial de OVHcloud.
 
 ## CI/CD de la aplicación
 
@@ -65,7 +68,8 @@ búsqueda de secretos (Gitleaks).
 - [x] **8. GitOps con Argo CD:** fusionar despliega sin tocar el servidor.
 - [ ] **9. Copias de seguridad** con una restauración probada.
 - [ ] **10. Monitorización** básica.
-- [ ] **11. Migración a OVHcloud:** dominio propio, certificado comodín y producción.
+- [ ] **11. Migración a OVHcloud:** dominio propio, certificado comodín y producción. El servidor
+      se configura con Ansible (SSH, cortafuegos y K3s), no a mano.
 
 ## Reglas del repositorio
 
